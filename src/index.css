@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #0b0e14;
+  --color-surface: #0f141d;
+  --color-surface-elevated: #141b26;
+  --color-accent: #34d399;
+  --color-accent-bright: #2ee59d;
+  --color-ink-primary: #f3f5f8;
+  --color-ink-secondary: #a0a9b8;
+  --color-ink-muted: #687488;
+}
+
+@layer base {
+  html {
+    background-color: #0b0e14;
+    color: #f3f5f8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #0b0e14;
+    color: #f3f5f8;
+    overflow-x: hidden;
+    letter-spacing: 0.01em;
+  }
+
+  ::selection {
+    background-color: rgba(52, 211, 153, 0.22);
+    color: #f3f5f8;
+  }
+
+  :focus-visible {
+    outline: 2px solid #34d399;
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
